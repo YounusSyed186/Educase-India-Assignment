@@ -1,18 +1,23 @@
-.stage {
-  min-height: 100svh;
+.mobileViewport {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
   display: grid;
   place-items: center;
-  background: #fff;
+  overflow: hidden;
+  background: #f5f5f5;
 }
 
-.phone {
+.mobileFrame {
   width: 375px;
   height: 812px;
   overflow: hidden;
   position: relative;
-  background: #f7f8f9;
+  flex: 0 0 auto;
+  transform-origin: center center;
+  background: #fff;
   border: 1px solid #e4e4e4;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.14);
   color: #1d2226;
 }
 
@@ -24,6 +29,7 @@
 
 .routeFrame {
   animation: screenIn 190ms ease-out;
+  overflow: hidden;
 }
 
 .screen {
@@ -530,8 +536,3 @@ h1 {
   }
 }
 
-@media (max-width: 374px), (max-height: 811px) {
-  .phone {
-    transform: scale(min(calc(100vw / 375), calc(100svh / 812)));
-  }
-}

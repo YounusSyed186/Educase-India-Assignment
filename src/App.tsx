@@ -6,7 +6,8 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
-import profilePhoto from "./assets/profile-photo.png";
+import profilePhoto from "./assets/avatar.png";
+import MobileViewport from "./MobileViewport";
 import "./App.css";
 
 type RoutePath = "/" | "/login" | "/signup" | "/account";
@@ -28,16 +29,6 @@ type ButtonProps = {
   onClick?: () => void;
   type?: "button" | "submit";
 };
-
-function MobileShell({ children }: { children: ReactNode }) {
-  return (
-    <main className="stage" aria-label="PopX mobile app preview">
-      <section className="phone" aria-label="PopX application">
-        {children}
-      </section>
-    </main>
-  );
-}
 
 function ActionButton({
   children,
@@ -235,23 +226,29 @@ function AccountSettings() {
   );
 }
 
-function App() {
+function AppRoutes() {
   const location = useLocation();
   const navigate = useNavigate();
   const goTo = (route: RoutePath) => navigate(route);
 
   return (
-    <MobileShell>
-      <div className="routeFrame" key={location.pathname}>
-        <Routes>
-          <Route element={<Welcome navigate={goTo} />} path="/" />
-          <Route element={<Login navigate={goTo} />} path="/login" />
-          <Route element={<Signup navigate={goTo} />} path="/signup" />
-          <Route element={<AccountSettings />} path="/account" />
-          <Route element={<Navigate replace to="/" />} path="*" />
-        </Routes>
-      </div>
-    </MobileShell>
+    <div className="routeFrame" key={location.pathname}>
+      <Routes>
+        <Route element={<Welcome navigate={goTo} />} path="/" />
+        <Route element={<Login navigate={goTo} />} path="/login" />
+        <Route element={<Signup navigate={goTo} />} path="/signup" />
+        <Route element={<AccountSettings />} path="/account" />
+        <Route element={<Navigate replace to="/" />} path="*" />
+      </Routes>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <MobileViewport>
+      <AppRoutes />
+    </MobileViewport>
   );
 }
 
