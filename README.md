@@ -4,8 +4,8 @@ Pixel-perfect React implementation of the PopX mobile app screens from the provi
 
 ## Live Links
 
-- **GitHub Repository:** Add your public repository link here
-- **Hosted Project:** Add your Vercel, Netlify, or hosting link here
+- **GitHub Repository:** https://github.com/YounusSyed186/Educase-India-Assignment
+- **Hosted Project:** https://educase-india-assignment-red.vercel.app/
 - **Adobe XD Reference:** https://xd.adobe.com/view/b68eea25-003d-4a5d-8fdd-d463eeb20b32-e3dd
 
 ## Overview
